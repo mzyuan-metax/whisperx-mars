@@ -152,6 +152,19 @@ GPU 测试经 `gpu-run.sh -g 1` 排队；全部测试后 `ht-smi` 确认 `no pro
   45/51（88%）见 `mars/reports/cli-coverage.md`；测试代码见 `mars/tests/`（`run_all.sh`
   一键复现；GPU 驱动 `gpu-driver.sh` 模式见 §4.4）。
 
+### 审计记录（94b2e4a 归属——审计过程记录不入 README）
+
+> 推送前红线审计：`mars-hpcc-github/scripts/audit.sh`（六项：禁串 / CI / 运维信息 /
+> README 型号 / X 系型号全树 / README SDK 版本号）。本节为审计台账；README 只呈现
+> 面向用户的能力与验证结论（94b2e4a）。
+
+| 日期 | 场景 | 结论 | 误报定性 | 处理 |
+|---|---|---|---|---|
+| 2026-12-24 | 仓库整理推送（mars/ 规范目录 + 四态报告 + run_all.sh 修正） | AUDIT PASS（六项全清） | 禁串扫描仅自然词误报（按已知清单过滤）；无运维信息/型号/README SDK 版本命中 | 门禁通过 → 推送 |
+| 2026-12-24 | PORT-DIFF / UPSTREAM-TRACK 补齐推送 | AUDIT PASS | 无新增误报 | 门禁通过 → 推送 |
+| 2026-12-24 | 反哺追溯推送（PORT-HISTORY「反哺去向」） | AUDIT PASS | 无新增误报 | 门禁通过 → 推送 |
+| 2026-12-24 | README 中英双版推送（`6e6da86`） | AUDIT PASS | 无新增误报 | 门禁通过 → GitHub+Gitee 一致 |
+
 ## 7. 已知限制 / 边界
 
 - **silero VAD 不可用（离线）**：`whisperx.vads.silero` 经 `torch.hub.load` 在线加载

@@ -4,11 +4,20 @@
 
 ## 1. 概述
 
-WhisperX 是基于 Whisper 的时间精确语音识别（ASR）工具：在 faster-whisper（CTranslate2 后端）
-批量推理之上，提供 VAD 切分、wav2vec2 强制对齐的词级时间戳，以及（可选的）说话人日志
-（speaker diarization）与多格式字幕输出（srt/vtt/tts/json/aud）。本仓库为 Mars HTHPCC 移植版：
-上游纯 Python 代码零功能改动，依赖栈对齐到平台 Mars 构建（torch/torchaudio/torchvision/
-torchcodec/triton/ctranslate2），并完成离线依赖化与真卡验证。
+WhisperX 是基于 Whisper 的时间精确语音识别（ASR）工具。核心能力：
+
+1. faster-whisper（CTranslate2 后端）批量推理。
+2. VAD 切分。
+3. wav2vec2 强制对齐的词级时间戳。
+4. 可选的说话人日志（speaker diarization）。
+5. 多格式字幕输出（srt/vtt/tsv/json/aud）。
+
+本仓库为 Mars HTHPCC 移植版：
+
+1. 上游纯 Python 代码零功能改动。
+2. 依赖栈对齐到平台 Mars 构建（torch/torchaudio/torchvision/torchcodec/triton/
+   ctranslate2）。
+3. 完成离线依赖化与真卡验证。
 
 > 上游源：[m-bain/whisperX](https://github.com/m-bain/whisperX)（BSD-2-Clause）。
 

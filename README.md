@@ -4,13 +4,21 @@
 
 ## 1. Overview
 
-WhisperX is a timestamp-accurate speech recognition (ASR) tool built on Whisper: on top of
-faster-whisper (CTranslate2 backend) batch inference it provides VAD segmentation, wav2vec2
-forced-alignment word-level timestamps, and (optional) speaker diarization with multi-format
-subtitle output (srt/vtt/tsv/json/aud). This repository is the Mars HTHPCC port: the upstream
-pure-Python code carries zero functional changes, the dependency stack is aligned to platform
-Mars builds (torch/torchaudio/torchvision/torchcodec/triton/ctranslate2), and the offline
-dependency closure plus real-card validation are complete.
+WhisperX is a timestamp-accurate speech recognition (ASR) tool built on Whisper. Key
+capabilities:
+
+1. Batch inference on top of faster-whisper (CTranslate2 backend).
+2. VAD segmentation.
+3. wav2vec2 forced-alignment word-level timestamps.
+4. Optional speaker diarization.
+5. Multi-format subtitle output (srt/vtt/tsv/json/aud).
+
+This repository is the Mars HTHPCC port:
+
+1. Upstream pure-Python code carries zero functional changes.
+2. Dependency stack aligned to platform Mars builds (torch/torchaudio/torchvision/
+   torchcodec/triton/ctranslate2).
+3. Offline dependency closure plus real-card validation complete.
 
 > Upstream: [m-bain/whisperX](https://github.com/m-bain/whisperX) (BSD-2-Clause).
 
